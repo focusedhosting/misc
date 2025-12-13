@@ -1,65 +1,106 @@
-# 🚀 Instalador Automatizado de WordPress
+# 🚀 Dev Environment Bootstrap
+Colección de scripts y configuraciones predefinidas para desplegar entornos de desarrollo web en minutos. Ideal para desarrolladores que necesitan entornos consistentes, estudiantes aprendiendo mejores prácticas, o profesionales que valoran su tiempo.
 
-Script en **Bash** para desplegar una instalación funcional de **WordPress** en cuestión de minutos.  
-Automatiza la instalación de dependencias, configuración de base de datos, descarga de WordPress y creación del archivo `wp-config.php`, completando además la instalación mediante **WP-CLI** sin intervención manual.
+### ATENCIÓN: Este es un proyecto en desarrollo, aun no es estable.
 
----
+## ✨ Características
+- Menu Interactivo.
+- Instalación automatizada de stacks completos WordPress, Laravel.
+- Configuraciones completas o modulares listas para usar con Vagrant.
+- Bash scripts bien documentados y modulares.
+- Multiplataforma - funciona en Linux, macOS y WSL.
 
-## 🧩 Características
+## 📦 Stacks Disponibles
+### 🟦 WordPress Full Stack
+- Instalación completa con servidor web Apache
+- Base de datos MySQL/MariaDB preconfigurada
+- SSL local, caché y optimizaciones de desarrollo
+- Adminer y herramientas de depuración
 
-- Instalación automática de **Apache**, **MySQL/MariaDB**, **PHP** y extensiones necesarias.
-- Creación de base de datos y usuario con permisos adecuados.
-- Descarga y configuración de WordPress de forma desatendida.
-- Generación automática de claves y salts de seguridad.
-- Instalación completa con **WP-CLI** (sin navegador).
-- Compatible con **Debian/Ubuntu** y **CentOS/RHEL**.
+### 🟨 Laravel Development Suite
+- Entorno con todas las extensiones PHP requeridas
+- Node.js, Composer y dependencias preinstaladas
+- Base de datos, Redis y colas configuradas
+- Mailpit para testing de emails
 
----
+## 🔧 Plantillas de Configuración
+- Vagrantfiles para VirtualBox
+- Configuraciones de servidor listas para producción
 
-## ⚙️ Requisitos
+## 🚀 Comenzando
+### Prerrequisitos
+- Git instalado
+- Bash shell (Linux/macOS/WSL)
+- Para scripts Vagrant: Vagrant + VirtualBox
 
-- Sistema operativo Linux (Debian/Ubuntu o CentOS/RHEL).
-- Acceso con privilegios **root** o **sudo**.
-- Conexión a Internet para descargar dependencias y WordPress.
-
----
-
-## 🚧 Uso básico
-
-```bash
-sudo bash install-wp.sh
+### Uso Básico
+```
+# Clonar el repositorio
+git clone https://github.com/focusedhosting/misc.git
 ```
 
-Por defecto, el script instalará WordPress en `/var/www/html` con los siguientes valores`:
+### Uso Interactivo(recomendado si quieres isntalar todo desde cero)
+_*Asumiendo que tienes vagrant y virtualbox/similar instalado_. 
+Una vez clonado el repositorio, desde tu máquina host ejecuta:
+```
+# navega hasta donde descargaste el repositorio
+cd misc
+# ejecuta start.sh para usar el asistente
+sudo ./start.sh
+```
+Usar el menú y seguir las instrucciones que aparecerán en pantalla. Este modo interactivo te ayudará a crear una máquina virtual con SO y dependencias incuidas, o seleccionar una existente, y ejecutar la instalación de stack de desarrollo en particular.
 
-|Variable|Valor por defecto|
-|--------|--------------|
-|DB_NAME |	wp_database|
-|DB_USER |	wp_user|
-|DB_PASS |	123456|
-|SITE_URL|	http://localhost|
-|ADMIN_USER|	admin|
-|ADMIN_PASS|	admin123 |
-|ADMIN_EMAIL|	admin@example.com |
 
-Antes de correr el script, puedes modificar estos datos desde el fichero de configuración.
+### Uso Modular
+Este modo es útil cuando tienes una máquina virtual corriendo y deseas instalar solo el Stack, o el Stack y algunas dependencias, o solo algunas dependencias.
+```
+# Ver stacks disponibles
+cd misc
+ls stacks/
 
----
+# Copiar en un directorio propio el stack que necesitas levantar
+cp -r stacks/wordpress ~/Documentos/Proyectos/tuproyecto-box/html
+```
+#### luego, desde tu máquina virtual
+```
+# Ejecutar instalador de WordPress
+cd tuproyecto-box/html
+chmod +x install.sh
+./install.sh
+```
+### O si prefieres usar Vagrant
+Con Vagrant puedes instalar un stack completo sin esfuerzo.
+Por ejemplo, si quieres levantar un stack full para WordPress, con Apache, MySQL y PHP listo:
 
-## 🧱 Próximas fases del roadmap
+```
+# Copiar en un directorio propio el stack que necesitas levantar
+cp -r stacks/wordpress ~/Documentos/Proyectos/tuproyecto-box/
+cd tuproyecto-box
+vagrant up
+```
+Durante el proceso el asistente te guiará para completar una instalación full stack.
 
-1. Configuración del Virtual Host y .htaccess.
-1. Activación de módulos de Apache y optimizaciones PHP.
-1. Implementación de SSL (Let's Encrypt).
-1. Sistema de backups automáticos y desinstalador.
-1. Interfaz interactiva (whiptail/dialog) y soporte multi-sitio.
+# 📁 Estructura del Proyecto
+```
+text
+├── stacks/             # Stacks específicos
+│   ├── dependencies/       # Dependencias, servidores y lenguajes
+│   │   ├── amp/                # Web server Apache, MySQL Y PHP
+│   │   ├── alone/               # Scripts para instalación por separado
+│   │   │   ├── apache              # Solo Apache
+│   │   │   ├── mysql               # Solo MySQL
+│   │   │   └── php/                # Solo PHP
+│   ├── wordpress/          # Stack para WordPress
+│   │   ├── bash/               # Scripts de instalación
+│   │   └── vagrant/            # Configuración Vagrant
+│   └── laravel/            # Stack para Laravel
+│   │   ├── bash/               # Scripts de instalación
+│   │   └── vagrant/            # Configuración Vagrant`
+├── templates/          # Máquinas virtuales SO y SO+Stack
+│   ├── vagrant/            # Vagrant Files
+│   └── yaml/               # Yaml Files
+└── docs/               # Documentación adicional
+```
 
----
-
-## 📜 Licencia
-
-Este proyecto se distribuye bajo la licencia MIT.
-Eres libre de usarlo, modificarlo y compartirlo con fines personales o comerciales.
-
-Felipe M. <philbone@focused.cl>
-Versión: v0.2-beta
+# Versión de Desarrollo
+### ATENCIÓN: Este es un proyecto en desarrollo, aun no es estable.
