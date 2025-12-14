@@ -1,6 +1,6 @@
 # 🚀 Instalador Automatizado de WordPress
 
-Script en **Bash** para desplegar una instalación funcional de **WordPress** en cuestión de minutos.  
+Script en **Bash** para desplegar una instalación funcional de **WordPress** en cuestión de minutos.
 Automatiza la instalación de dependencias, configuración de base de datos, descarga de WordPress y creación del archivo `wp-config.php`, completando además la instalación mediante **WP-CLI** sin intervención manual.
 
 ---
@@ -61,5 +61,5 @@ Antes de correr el script, puedes modificar estos datos desde el fichero de conf
 Este proyecto se distribuye bajo la licencia MIT.
 Eres libre de usarlo, modificarlo y compartirlo con fines personales o comerciales.
 
-Felipe M. <philbone@focused.cl>
+Felipe M. <philbone@focused.cl> 
 Versión: v0.2-beta
