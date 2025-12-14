@@ -80,7 +80,7 @@ vagrant up
 ```
 Durante el proceso el asistente te guiará para completar una instalación full stack.
 
-# 📁 Estructura del Proyecto
+## 📁 Estructura del Proyecto
 ```
 text
 ├── stacks/             # Stacks específicos
@@ -102,5 +102,5 @@ text
 └── docs/               # Documentación adicional
 ```
 
-# Versión de Desarrollo
+## Versión de Desarrollo
 ### ATENCIÓN: Este es un proyecto en desarrollo, aun no es estable.
